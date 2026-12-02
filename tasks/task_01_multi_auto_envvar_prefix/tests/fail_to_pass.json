@@ -1,0 +1,4 @@
+[
+  "tests/test_multi_auto_envvar_prefix.py::test_multi_prefix_fallback_order",
+  "tests/test_multi_auto_envvar_prefix.py::test_multi_prefix_first_wins"
+]

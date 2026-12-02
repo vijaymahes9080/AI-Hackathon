@@ -1,0 +1,44 @@
+diff --git a/src/click/core.py b/src/click/core.py
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -414,10 +414,16 @@
+                     f"{parent.auto_envvar_prefix}_{self.info_name.upper()}"
+                 )
+         else:
+-            auto_envvar_prefix = auto_envvar_prefix.upper()
++            if isinstance(auto_envvar_prefix, str):
++                auto_envvar_prefix = auto_envvar_prefix.upper()
++            else:
++                auto_envvar_prefix = [p.upper() for p in auto_envvar_prefix]
+ 
+         if auto_envvar_prefix is not None:
+-            auto_envvar_prefix = auto_envvar_prefix.replace("-", "_")
++            if isinstance(auto_envvar_prefix, str):
++                auto_envvar_prefix = auto_envvar_prefix.replace("-", "_")
++            else:
++                auto_envvar_prefix = [p.replace("-", "_") for p in auto_envvar_prefix]
+ 
+         self.auto_envvar_prefix: t.Optional[str] = auto_envvar_prefix
+ 
+@@ -2909,11 +2915,16 @@
+             and ctx.auto_envvar_prefix is not None
+             and self.name is not None
+         ):
+-            envvar = f"{ctx.auto_envvar_prefix}_{self.name.upper()}"
+-            rv = os.environ.get(envvar)
+-
+-            if rv:
+-                return rv
++            prefixes = (
++                [ctx.auto_envvar_prefix]
++                if isinstance(ctx.auto_envvar_prefix, str)
++                else list(ctx.auto_envvar_prefix)
++            )
++            for prefix in prefixes:
++                envvar = f"{prefix}_{self.name.upper()}"
++                rv = os.environ.get(envvar)
++                if rv:
++                    return rv
+ 
+         return None
+ 

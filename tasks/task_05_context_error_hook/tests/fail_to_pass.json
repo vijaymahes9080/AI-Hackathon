@@ -1,0 +1,4 @@
+[
+  "tests/test_context_error_hook.py::test_call_on_error_invoked_on_exception",
+  "tests/test_context_error_hook.py::test_call_on_error_not_invoked_on_success"
+]

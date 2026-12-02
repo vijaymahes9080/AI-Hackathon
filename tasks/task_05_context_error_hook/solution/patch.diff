@@ -1,0 +1,33 @@
+diff --git a/src/click/core.py b/src/click/core.py
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -437,6 +437,7 @@
+         self._depth = 0
+         self._parameter_source: t.Dict[str, ParameterSource] = {}
+         self._exit_stack = ExitStack()
++        self._error_callbacks: t.List[t.Callable[[BaseException], t.Any]] = []
+ 
+     def to_info_dict(self) -> t.Dict[str, t.Any]:
+         """Gather information that could be useful for a tool generating
+@@ -472,6 +473,9 @@
+     ) -> None:
+         self._depth -= 1
+         if self._depth == 0:
++            if exc_value is not None:
++                for cb in reversed(self._error_callbacks):
++                    cb(exc_value)
+             self.close()
+         pop_context()
+ 
+@@ -595,6 +599,11 @@
+         :param f: The function to execute on teardown.
+         """
+         return self._exit_stack.callback(f)
++
++    def call_on_error(self, f: t.Callable[[BaseException], t.Any]) -> t.Callable[[BaseException], t.Any]:
++        """Register a callback invoked with the exception when exiting on error."""
++        self._error_callbacks.append(f)
++        return f
+ 
+     def close(self) -> None:
+         """Invoke all close callbacks registered with

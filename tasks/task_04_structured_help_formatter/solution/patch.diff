@@ -1,0 +1,42 @@
+diff --git a/src/click/formatting.py b/src/click/formatting.py
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -129,6 +129,8 @@
+         self.width = width
+         self.current_indent = 0
+         self.buffer: t.List[str] = []
++        self._structured_sections: t.List[t.Dict[str, t.Any]] = []
++        self._active_section: t.Optional[t.Dict[str, t.Any]] = None
+ 
+     def write(self, string: str) -> None:
+         """Writes a unicode string into the internal buffer."""
+@@ -184,6 +186,9 @@
+ 
+     def write_heading(self, heading: str) -> None:
+         """Writes a heading into the buffer."""
++        sec = {"heading": heading, "items": []}
++        self._structured_sections.append(sec)
++        self._active_section = sec
+         self.write(f"{'':>{self.current_indent}}{heading}:\n")
+ 
+     def write_paragraph(self) -> None:
+@@ -222,6 +227,8 @@
+                             second column.
+         """
+         rows = list(rows)
++        if self._active_section is not None:
++            self._active_section["items"].extend([{"term": t_, "description": d_} for t_, d_ in rows])
+         widths = measure_table(rows)
+         if len(widths) != 2:
+             raise TypeError("Expected two columns for definition list")
+@@ -275,6 +282,10 @@
+         finally:
+             self.dedent()
+ 
++    def get_structured_sections(self) -> t.List[t.Dict[str, t.Any]]:
++        """Returns captured help headings and definition-list items."""
++        return [{"heading": s["heading"], "items": list(s["items"])} for s in self._structured_sections]
++
+     def getvalue(self) -> str:
+         """Returns the buffer contents."""
+         return "".join(self.buffer)

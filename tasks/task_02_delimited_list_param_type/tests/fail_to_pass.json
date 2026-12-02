@@ -1,0 +1,4 @@
+[
+  "tests/test_delimited_list.py::test_delimited_ints_and_strip",
+  "tests/test_delimited_list.py::test_delimited_empty_rejected_by_default"
+]

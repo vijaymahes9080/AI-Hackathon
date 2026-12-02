@@ -1,0 +1,29 @@
+diff --git a/src/click/core.py b/src/click/core.py
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1734,6 +1734,11 @@
+         cmd_name = make_str(args[0])
+         original_cmd_name = cmd_name
+ 
++        # Resolve alias if registered
++        aliases = getattr(self, "aliases", {})
++        if cmd_name in aliases:
++            cmd_name = aliases[cmd_name]
++
+         # Get the command
+         cmd = self.get_command(ctx, cmd_name)
+ 
+@@ -1840,6 +1845,13 @@
+ 
+         #: The registered subcommands by their exported names.
+         self.commands: t.MutableMapping[str, Command] = commands
++        self.aliases: t.Dict[str, str] = dict(attrs.pop("aliases", None) or {}) if False else {}
++        if hasattr(self, "_pending_aliases"):
++            self.aliases.update(self._pending_aliases)
++
++    def add_alias(self, alias: str, target: str) -> None:
++        """Register an alias pointing to an existing subcommand name."""
++        self.aliases[alias] = target
+ 
+     def add_command(self, cmd: Command, name: t.Optional[str] = None) -> None:
+         """Registers another :class:`Command` with this group.  If the name

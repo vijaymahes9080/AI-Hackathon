@@ -1,0 +1,42 @@
+[
+  {
+    "task_id": "task_01_multi_auto_envvar_prefix",
+    "nop_reward": 0.0,
+    "oracle_reward": 1.0,
+    "details": "nop_feat_failed=True, nop_reg_ok=True, ora_feat_ok=True, ora_reg_ok=True",
+    "mutation_killed": true,
+    "mutation_details": "Mutation killed by feature tests"
+  },
+  {
+    "task_id": "task_02_delimited_list_param_type",
+    "nop_reward": 0.0,
+    "oracle_reward": 1.0,
+    "details": "nop_feat_failed=True, nop_reg_ok=True, ora_feat_ok=True, ora_reg_ok=True",
+    "mutation_killed": true,
+    "mutation_details": "Mutation killed by feature tests"
+  },
+  {
+    "task_id": "task_03_group_command_aliases",
+    "nop_reward": 0.0,
+    "oracle_reward": 1.0,
+    "details": "nop_feat_failed=True, nop_reg_ok=True, ora_feat_ok=True, ora_reg_ok=True",
+    "mutation_killed": true,
+    "mutation_details": "Mutation killed by feature tests"
+  },
+  {
+    "task_id": "task_04_structured_help_formatter",
+    "nop_reward": 0.0,
+    "oracle_reward": 1.0,
+    "details": "nop_feat_failed=True, nop_reg_ok=True, ora_feat_ok=True, ora_reg_ok=True",
+    "mutation_killed": true,
+    "mutation_details": "Mutation killed by feature tests"
+  },
+  {
+    "task_id": "task_05_context_error_hook",
+    "nop_reward": 0.0,
+    "oracle_reward": 1.0,
+    "details": "nop_feat_failed=True, nop_reg_ok=True, ora_feat_ok=True, ora_reg_ok=True",
+    "mutation_killed": true,
+    "mutation_details": "Mutation killed by feature tests"
+  }
+]

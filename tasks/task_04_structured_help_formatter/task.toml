@@ -1,0 +1,20 @@
+version = "1.0"
+
+[metadata]
+task_id = "task_04_structured_help_formatter"
+title = "Add HelpFormatter.get_structured_sections Introspection"
+axis = "output_formatting"
+repository = "https://github.com/pallets/click"
+base_commit = "934813e4d421071a1b3db3973c02fe2721359a6e"
+language = "python"
+test_runner = "pytest"
+license = "BSD-3-Clause"
+harbor_version = "0.25.x"
+generator_provider = "offline"
+generator_model = "deterministic-ast-synthesizer-v1"
+
+[verifier]
+timeout_sec = 300.0
+
+[agent]
+timeout_sec = 600.0

@@ -1,0 +1,56 @@
+diff --git a/src/click/types.py b/src/click/types.py
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1071,6 +1071,41 @@
+ #: it is is provided.
+ #:
+ #: .. versionadded:: 4.0
++class DelimitedList(ParamType):
++    """Split a delimited string into a list of converted items."""
++
++    name = "delimited_list"
++
++    def __init__(
++        self,
++        item_type: t.Optional[ParamType] = None,
++        delimiter: str = ",",
++        strip: bool = True,
++        allow_empty: bool = False,
++    ) -> None:
++        self.item_type = item_type or STRING
++        self.delimiter = delimiter
++        self.strip = strip
++        self.allow_empty = allow_empty
++
++    def convert(
++        self, value: t.Any, param: t.Optional["Parameter"], ctx: t.Optional["Context"]
++    ) -> t.Any:
++        if isinstance(value, (list, tuple)):
++            return [self.item_type.convert(v, param, ctx) for v in value]
++        text = str(value)
++        if text == "":
++            if self.allow_empty:
++                return []
++            self.fail("Value cannot be empty.", param, ctx)
++        parts = text.split(self.delimiter)
++        if self.strip:
++            parts = [p.strip() for p in parts]
++        if not self.allow_empty and any(p == "" for p in parts):
++            self.fail("Empty item in delimited list.", param, ctx)
++        return [self.item_type.convert(p, param, ctx) for p in parts if p != "" or self.allow_empty]
++
++
+ UNPROCESSED = UnprocessedParamType()
+ 
+ #: A unicode string parameter type which is the implicit default.  This
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -54,6 +54,7 @@
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
++from .types import DelimitedList as DelimitedList
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
