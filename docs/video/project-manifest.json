@@ -1,0 +1,46 @@
+{
+  "project_name": "Innodata_Track1_Walkthrough_30s",
+  "objective": "30-second 1920x1080 walkthrough demo for Team Solve Marker (Harbor v0.25.x Coding Task Factory)",
+  "aspect_ratio": "16:9",
+  "resolution": [1920, 1080],
+  "fps": 30,
+  "duration_sec": 30.0,
+  "output_path": "docs/Innodata_Track1_Walkthrough_30s.mp4",
+  "scenes": [
+    {
+      "scene_id": "scene_01_hook",
+      "start_sec": 0.0,
+      "end_sec": 5.0,
+      "title": "Automated Harbor v0.25.x Coding Task Factory",
+      "narration": "Meet Solve Marker's Automated Harbor v0.25 Coding Task Factory for the Innodata AI Hackathon."
+    },
+    {
+      "scene_id": "scene_02_baseline",
+      "start_sec": 5.0,
+      "end_sec": 11.0,
+      "title": "Verified Baseline & AST Indexing",
+      "narration": "Instead of hand-crafting benchmarks, our pipeline pins pallets/click at a verified commit and indexes its AST."
+    },
+    {
+      "scene_id": "scene_03_synthesis",
+      "start_sec": 11.0,
+      "end_sec": 18.0,
+      "title": "5-Axis Variation & Multi-LLM Router",
+      "narration": "A provider-agnostic LLM router synthesizes five distinct feature tasks across flags, types, routing, help, and hooks."
+    },
+    {
+      "scene_id": "scene_04_validation",
+      "start_sec": 18.0,
+      "end_sec": 25.0,
+      "title": "Dual-Gate & Mutation Verification",
+      "narration": "Every package passes automated nop baseline checks, oracle reference patches, and mutation testing."
+    },
+    {
+      "scene_id": "scene_05_cta",
+      "start_sec": 25.0,
+      "end_sec": 30.0,
+      "title": "Ready on GitHub & Round 1 Deck",
+      "narration": "Full source code, Harbor packages, and validation logs are ready on GitHub."
+    }
+  ]
+}
